@@ -87,7 +87,7 @@
     <section class="article">
       <h2>MambaWeave</h2>
       <a class="architecture" href="assets/MambaWeave-architecture.pdf" aria-label="Open the full-resolution MambaWeave architecture diagram as a PDF">
-        <img width="2100" height="1704" loading="lazy" src="assets/architecture.png" alt="MambaWeave-L architecture with frequency refinement and two decoder experts. The prediction and attention examples come from a fine-tuned MambaWeave-N.">
+        <img width="2100" height="1704" loading="lazy" src="assets/architecture.png" alt="MambaWeave-L architecture with frequency refinement and two decoder experts. The line predictions and layer 6 attention samples come from MambaWeave-L fine-tuned for 256 steps on Wireframe.">
       </a>
       <p><strong>Feature refinement.</strong> AFAT processes backbone features at strides 8, 16 and 32. A learnable wavelet transform splits each feature map into four bands. After channel gating and self-attention, the low-frequency band passes through unchanged. Two directional filters enhance edges, a continuity gate connects the directional responses, and a mask attenuates fine-scale artifacts. A learned gate blends the reconstructed features with the original input.</p>
       <p><strong>Query routing.</strong> The hybrid encoder ranks line candidates and selects 1,100 queries. At each decoder layer, the gate reads a query embedding and its two estimated endpoints. It assigns the query to one expert. The local expert uses self-attention, while the global expert scans queries in both directions in encoder confidence order. Both use the same deformable line attention weights to sample image features along each segment and refine its endpoints.</p>
