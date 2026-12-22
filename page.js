@@ -72,10 +72,13 @@ function carousel(root) {
   }
   function refresh() {
     const visible = Number(getComputedStyle(root).getPropertyValue('--visible'));
+    root.classList.toggle('all-visible', visible >= slides.length);
+    root.tabIndex = visible >= slides.length ? -1 : 0;
     Array.from(track.children).forEach((el,i) => { el.inert = i >= visible; });
     Array.from(dots.children).forEach((b,i) => b.setAttribute('aria-current', String(start === i)));
   }
   function show(i) {
+    if (root.classList.contains('all-visible')) return;
     const n = slides.length;
     const next = (i + n) % n;
     if (next === start) return;
@@ -142,3 +145,91 @@ copyButton.addEventListener('click', async () => {
   copyTimer = setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 3000);
 });
 
+// Trace a single attention head at two magnifications using the same image coordinates.
+function svgNode(tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  return el;
+}
+
+function showAttention(root) {
+  const [x1, y1, x2, y2] = attention.reference;
+  const controls = root.querySelectorAll('.scales button');
+  const summary = root.querySelector('.trace-readout');
+  const initial = summary.textContent;
+  for (const layer of root.querySelectorAll('.locations')) {
+    const line = svgNode('line', {x1:x1*500, y1:y1*375, x2:x2*500, y2:y2*375});
+    layer.append(line);
+    for (const sample of attention.samples) {
+      for (const [x,y] of sample.xy) {
+        layer.append(svgNode('circle', {cx:x*500, cy:y*375, r:3.8, 'data-map':sample.hw[0]}));
+      }
+    }
+  }
+  for (const button of controls) {
+    const size = button.dataset.scale;
+    const sample = attention.samples.find(s => String(s.hw[0]) === size);
+    const weight = sample.attention.reduce((a,b) => a+b, 0);
+    const total = (100*weight).toFixed(2) + '%';
+    button.querySelector('.bar').style.setProperty('--weight',total);
+    button.querySelector('strong').textContent = total;
+    button.addEventListener('click', () => {
+      const reset = button.getAttribute('aria-pressed') === 'true';
+      for (const other of controls) other.setAttribute('aria-pressed', String(!reset && other === button));
+      for (const dot of root.querySelectorAll('[data-map]')) {
+        dot.classList.toggle('muted', !reset && dot.dataset.map !== size);
+      }
+      const points = sample.xy.length === 1 ? 'one location' : sample.xy.length + ' locations';
+      summary.textContent = reset ? initial :
+        size + ' × ' + size + ' contributes ' + total + ' through ' + points + '. Select again to show all scales.';
+    });
+  }
+}
+
+// Reuse each unmarked photograph for both overlays. The coordinates are fractions
+// of the original width and height, independent of the network's square input.
+function showComparisons(root) {
+  const samples = {
+    noise: {width:1122, height:1122, label:'A white ottoman in front of a sofa with added Gaussian noise.', note:'Both detectors trace the base of the ottoman. LINEA-L also traces the lower edge of the rug.'},
+    motion: {width:1143, height:759, label:'A kitchen and dining area with motion blur.', note:'MambaWeave-L detects two parallel edges below the wall panel on the left.'},
+    jpeg: {width:1143, height:766, label:'A living room with stairs and visible JPEG artifacts.', note:'Compare the vertical edges around the doorway behind the chair.'}
+  };
+  const grid = root.querySelector('.compare-grid');
+  const controls = root.querySelectorAll('[data-input]');
+  const status = root.querySelector('.observation');
+  const modes = grid.querySelectorAll('button[data-mode]');
+  function select(key) {
+    const scene = samples[key];
+    const values = detections[key];
+    for (const b of controls) b.setAttribute('aria-pressed', String(b.dataset.input === key));
+    for (const panel of grid.querySelectorAll('[data-panel]')) {
+      const name = panel.dataset.panel;
+      const img = panel.querySelector('img');
+      img.width = scene.width;
+      img.height = scene.height;
+      img.src = 'assets/wireframe-' + key + '.png';
+      img.alt = scene.label + (name === 'input' ? '' : ' ' + values[name].length + ' detected line segments.');
+      if (name === 'input') continue;
+      const overlay = svgNode('svg', {viewBox:'0 0 1000 1000', preserveAspectRatio:'none', 'aria-hidden':'true'});
+      const segments = values[name].map(([a,b,c,d]) => 'M'+a*1000+' '+b*1000+'L'+c*1000+' '+d*1000).join('');
+      overlay.append(svgNode('path', {d:segments, class:'underlay'}),svgNode('path', {d:segments}));
+      panel.querySelector('svg')?.remove();
+      panel.querySelector('.comparison-photo').append(overlay);
+    }
+    status.textContent = scene.note;
+  }
+  for (const button of controls) button.addEventListener('click', () => select(button.dataset.input));
+  for (const button of modes) {
+    button.addEventListener('click', () => {
+      grid.dataset.mode = button.dataset.mode;
+      for (const b of modes) b.setAttribute('aria-pressed', String(b === button));
+    });
+  }
+  select('noise');
+}
+
+showAttention(document.querySelector('#attention'));
+document.querySelector('.trace').hidden = false;
+showComparisons(document.querySelector('#comparisons'));
+document.querySelector('#comparisons').hidden = false;
+document.querySelector('a[href="#comparisons"]').hidden = false;

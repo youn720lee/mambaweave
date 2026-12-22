@@ -49,6 +49,7 @@ nav a {
   color: white; background: #363636; border-radius: 2rem;
   padding: .45rem 1.25rem; min-height: 2.5rem; font-family: "Noto Sans", Arial, sans-serif;
 }
+nav a[hidden], .comparisons[hidden] { display: none }
 nav a:hover { background: #212121; text-decoration: none }
 nav svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
 
@@ -111,6 +112,9 @@ svg .long { stroke: var(--long) }
 .dots button { width: 23px; height: 22px; display: grid; place-items: center }
 .dots button::before { content: ""; width: 9px; height: 9px; background: #c8c8c8; border-radius: 50% }
 .dots [aria-current="true"]::before, .dots button:hover::before { background: #505050 }
+@media (min-width: 1050px) { .bands .carousel { --visible: 4 } }
+.all-visible .dots, .all-visible .step { display: none }
+.all-visible + .gallery-caption { margin-top: .8rem }
 .gallery-caption { margin: .4rem auto 0; font-size: 1.25rem; line-height: 1.25 }
 .hint { margin: .5rem auto 0; font-size: .925rem; max-width: 58rem; text-wrap: pretty }
 
@@ -168,3 +172,97 @@ footer p { margin: auto; max-width: 47.75rem }
   footer { padding: 2rem 1.25rem 3rem }
 }
 
+/* Method, results and the second view of one decoder query. */
+.article + .article { padding-top: 1.15rem }
+.article h3 { margin: 1.9rem 0 .7rem; font-size: 1.35rem; line-height: 1.3; color: #363636 }
+.intro { margin-bottom: 1.3rem }
+.article sub { line-height: 0 }
+.article .afat { color: #096a9d }
+.article .mome { color: #6548aa }
+.trace { margin: 1.3rem auto .9rem }
+.trace-view { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: center }
+.trace-view svg, .comparison-photo { border-radius: .45rem; overflow: hidden }
+.locations line { stroke: #45eaff; stroke-width: 2.6 }
+.locations circle { fill: #ffdf29; stroke: #302717; stroke-width: 1.35 }
+.locations .muted { opacity: .18 }
+.trace-detail { display: grid; gap: .5rem }
+.trace-detail circle { r: 2.8px; stroke-width: .9 }
+.trace-detail line { stroke-width: 1.5 }
+.scales { display: grid; gap: .12rem }
+.scales button {
+  display: grid; align-items: center; grid-template-columns: 4.9rem 1fr 4.1rem;
+  border: 1px solid transparent; border-radius: .35rem; min-height: 2.5rem;
+  font-size: .92rem; text-align: left; padding-inline: .5rem; font-variant-numeric: tabular-nums;
+}
+.scales button strong { text-align: right; font-weight: 600 }
+.scales button:hover { background: #f3f7fc }
+.scales button[aria-pressed="true"] { background: #edf6fe; border-color: #4085ba }
+.bar { height: .65rem; background: #e6ecf1; border-radius: 1px }
+.bar::before { content: ""; display: block; height: 100%; width: var(--weight); background: #357fb4 }
+.trace figcaption, .trace .trace-readout, .run-note { font-size: .925rem }
+.trace figcaption { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem 1.5rem; margin-top: 1rem }
+.trace .trace-readout { margin-top: .35rem; text-align: center; text-wrap: pretty }
+.article .run-note { padding-top: .9rem; border-top: 1px solid #ddd; text-align: left }
+.key { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap }
+.key::before { content: ""; display: block; width: 1.35rem; height: 3px; border-radius: 2px }
+.reference::before { background: #0aaac0 }
+.location::before { border-radius: 50%; width: .62rem; height: .62rem; border: 1px solid #826600; background: #ffdf29 }
+.per-corruption { margin-top: 1rem }
+.per-corruption summary { color: #2165a3; cursor: pointer; width: fit-content; padding-block: .5rem; font-weight: 600 }
+.per-corruption summary:hover { text-decoration: underline }
+.per-corruption .table-wrap { margin-top: .45rem }
+.per-corruption th[colspan] { text-align: center; border-bottom: 1px solid #b0b0b0 }
+.per-corruption th[colspan], .per-corruption tbody td:nth-child(even),
+.per-corruption thead tr + tr th:nth-child(odd) { border-left: 1px solid #ddd }
+.per-corruption thead tr + tr th { font-weight: 500; text-align: right }
+
+/* The three columns share one input. On small screens, switch the overlay in place. */
+.comparisons { padding-block: 2.8rem; --linea: #ff4e38; --mamba: #217bff }
+.comparisons h2 { margin-bottom: .8rem }
+.comp-lead { max-width: 49rem; margin: auto; text-wrap: balance }
+.switches, .mode-switch { display: flex; justify-content: center; align-items: stretch; gap: .45rem }
+.switches { margin: 1.3rem auto; flex-wrap: wrap }
+.switches button, .mode-switch button {
+  padding: .45rem 1.1rem; min-height: 2.6rem; line-height: 1.3; font-size: .95rem;
+  border-radius: 1.6rem; border: 1px solid #c4c4c4; color: #383838; background: #fff;
+}
+.switches button:hover, .mode-switch button:hover { border-color: #363636 }
+.switches button[aria-pressed="true"] { background: #363636; border-color: #363636; color: white }
+.mode-switch button[aria-pressed="true"] { border-color: #363636; box-shadow: inset 0 0 0 1px #363636 }
+.mode-switch { display: none }
+.compare-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin: 0 auto; max-width: 1120px }
+.compare-grid figcaption { display: flex; align-items: center; justify-content: center; font-size: 1.06rem; font-weight: 600; margin-bottom: .45rem; color: #353535 }
+.linea::before { background: var(--linea) }
+.mamba::before { background: var(--mamba) }
+.comparison-photo { position: relative }
+.comparison-photo svg { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none }
+.comparison-photo path { fill: none; stroke-width: 2.1; stroke-linecap: round; vector-effect: non-scaling-stroke }
+[data-panel="linea"] path { stroke: var(--linea) }
+[data-panel="mamba"] path { stroke: var(--mamba) }
+.comparison-photo .underlay { stroke: #111729; stroke-width: 3.8; opacity: .65 }
+.comparisons .observation { margin: 1rem auto 0; max-width: 48rem; font-weight: 600; text-wrap: balance; color: #363636 }
+.comparisons .hint { max-width: 48rem }
+
+@media (max-width: 740px) {
+  .trace-view { grid-template-columns: 1fr; max-width: 28rem; margin: auto }
+  .scales button { min-height: 2.75rem }
+  .trace .trace-readout { min-height: 3em }
+  .comparisons { padding-block: 2rem }
+  .compare-grid { max-width: 28rem; grid-template-columns: 1fr; gap: .75rem }
+  .compare-grid figcaption, .compare-grid [data-panel] { display: none }
+  .mode-switch { display: flex; gap: .3rem }
+  .compare-grid[data-mode="input"] [data-panel="input"],
+  .compare-grid[data-mode="linea"] [data-panel="linea"],
+  .compare-grid[data-mode="mamba"] [data-panel="mamba"] { display: block }
+  .mode-switch button, .switches button { padding: .35rem .55rem; font-size: .86rem; min-height: 44px }
+  .mode-switch .key { gap: .25rem }
+  .mode-switch .key::before { width: .7rem }
+  .switches { gap: .3rem; max-width: 28rem; flex-wrap: nowrap; margin-bottom: .65rem }
+  .switches button { flex: 1; border-radius: .7rem }
+  .trace figcaption { font-size: .85rem; column-gap: .8rem }
+}
+@media (max-width: 380px) {
+  .mode-switch button, .switches button { font-size: .79rem; padding-inline: .35rem }
+  .mode-switch .key::before { width: .5rem }
+  .trace figcaption { font-size: .78rem }
+}
