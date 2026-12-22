@@ -1,0 +1,170 @@
+@font-face {
+  font-family: "Google Sans";
+  src: url("assets/google-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/noto-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  font: 1rem/1.5 "Noto Sans", Arial, sans-serif;
+  color: #4a4a4a;
+  background: white;
+}
+h1, h2, p, figure, pre { margin: 0 }
+h1, h2, strong { color: #363636 }
+h1, h2 { font-weight: 600; line-height: 1.125; text-align: center; text-wrap: balance }
+h2 { margin-bottom: 1.5rem; font-size: 2rem }
+p + p { margin-top: 1rem }
+a { color: #3273dc; text-decoration: none }
+a:hover { text-decoration: underline }
+button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit }
+:focus-visible { outline: 3px solid #1989d5; outline-offset: 3px }
+img, svg { display: block; width: 100%; height: auto }
+sup { font-size: .7em; line-height: 0 }
+.sr-only, caption {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap; clip-path: inset(50%);
+}
+
+.paper-heading {
+  padding: 6.25rem 1.5rem 4.0625rem;
+  text-align: center;
+  font-family: "Google Sans", Arial, sans-serif;
+}
+h1 { max-width: 60rem; margin: 0 auto 1.5rem; font-size: 3rem; letter-spacing: -.025em }
+.authors, .affiliation { margin: 0; font-size: 1.25rem }
+.authors a { color: #209cee; white-space: nowrap }
+.affiliation span { padding: 0 .24em }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1.0625rem }
+nav a {
+  display: inline-flex; align-items: center; gap: .45rem;
+  color: white; background: #363636; border-radius: 2rem;
+  padding: .45rem 1.25rem; min-height: 2.5rem; font-family: "Noto Sans", Arial, sans-serif;
+}
+nav a:hover { background: #212121; text-decoration: none }
+nav svg { width: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linejoin: round; stroke-linecap: round }
+
+/* The full-width gallery follows the responsive container widths of the reference. */
+.showcase { padding: 1.5rem; background: #f5f5f5; text-align: center }
+.carousel {
+  --visible: 3;
+  position: relative; margin: auto; max-width: 1344px;
+  --shorter: #5dddff; --long: #ffd354;
+}
+@media (max-width: 1407px) { .carousel { max-width: 1152px } }
+@media (max-width: 1215px) { .carousel { max-width: 960px } }
+@media (max-width: 1023px) { .carousel { max-width: none } }
+.track {
+  display: flex; gap: 10px; padding: 5px; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-padding: 5px; scrollbar-width: thin;
+}
+.enhanced .track { overflow: hidden; touch-action: pan-y pinch-zoom; scroll-snap-type: none }
+.track figure {
+  flex: 0 0 calc((100% + 10px) / var(--visible) - 10px);
+  border: 1px solid #bbb; border-radius: 10px; overflow: hidden;
+  scroll-snap-align: start;
+}
+.track figcaption {
+  font-size: 1.25rem; line-height: 1.25; padding: .55rem .25rem .75rem;
+  text-align: center; color: #363636;
+}
+.photo { position: relative }
+.photo img { aspect-ratio: 4 / 3; object-fit: contain }
+.photo svg { position: absolute; inset: 0; pointer-events: none }
+svg .shorter { stroke: var(--shorter) }
+svg .long { stroke: var(--long) }
+.photo .outline { stroke: #121e2b; stroke-opacity: .57; stroke-width: 4.8 }
+[data-group="shorter"] .long-set, [data-group="long"] .shorter-set { display: none }
+.groups { display: flex; gap: 1px; background: #3b4954 }
+.groups button { width: 50%; position: relative; background: #101d2e; color: var(--shorter) }
+.groups button + button { color: var(--long) }
+.groups button span { display: block; font-weight: 600; line-height: 1; font-size: .875rem; padding: .55rem .1rem .45rem }
+.groups button svg { padding: 0 .45rem .5rem }
+.groups button:hover, .groups button[aria-pressed="true"] { background: #1e334a; box-shadow: inset 0 0 0 2px currentColor }
+.groups button:focus-visible { outline-offset: -3px }
+.step {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 44px; height: 54px;
+}
+.step.prev { left: -12px }
+.step.next { right: -12px }
+.step::before {
+  content: ""; width: 24px; height: 42px; border-radius: 2rem;
+  background: #737373; border: 1px solid white; box-shadow: 0 2px 5px #32323225;
+}
+.step:hover::before { background: #363636 }
+.step::after {
+  content: ""; position: absolute; width: 7px; height: 7px;
+  border-top: 2px solid white; border-right: 2px solid white;
+  transform: translateX(-1.5px) rotate(45deg);
+}
+.prev::after { transform: translateX(1.5px) rotate(-135deg) }
+.dots { display: flex; justify-content: center; margin: .2rem 0 }
+.dots button { width: 23px; height: 22px; display: grid; place-items: center }
+.dots button::before { content: ""; width: 9px; height: 9px; background: #c8c8c8; border-radius: 50% }
+.dots [aria-current="true"]::before, .dots button:hover::before { background: #505050 }
+.gallery-caption { margin: .4rem auto 0; font-size: 1.25rem; line-height: 1.25 }
+.hint { margin: .5rem auto 0; font-size: .925rem; max-width: 58rem; text-wrap: pretty }
+
+.article, .citation { margin: auto; width: min(100% - 3rem, 47.75rem); padding: 3rem 0 }
+.article p { text-align: justify }
+.article p strong { font-weight: 700 }
+.chart-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 0 auto 1.25rem }
+.architecture { display: block; cursor: zoom-in; margin-bottom: 1.25rem }
+.table-wrap { overflow-x: auto; margin: 1.6rem 0 1rem }
+table {
+  border-collapse: collapse; width: 100%; color: #333;
+  font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .975rem;
+  border-block: 2px solid #424242;
+}
+td, th { padding: .46rem .7rem; text-align: right }
+th:first-child { text-align: left }
+thead { border-bottom: 1.25px solid #424242 }
+tbody th { font-weight: 400 }
+tbody tr + tr { border-top: 1px solid #e8e8e8 }
+tr.ours { border-top: 1.5px solid #777 }
+tr.full, .experiments tbody tr:last-child { background: #fbe9e7 }
+tr.full th, .experiments tbody tr:last-child th { color: #ae322a; font-weight: 700 }
+tr.full td { font-weight: 700 }
+.citation { max-width: 60rem; width: calc(100% - 3rem) }
+.citation-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem }
+.citation h2 { margin: 0; text-align: left; font-size: 1.75rem }
+#copy { color: #2769aa; font-size: .925rem }
+#copy:hover { text-decoration: underline }
+pre { padding: 1.25rem 1.5rem; background: #f5f5f5; overflow-x: auto; font-size: .875rem }
+code { font-family: ui-monospace, Consolas, monospace }
+footer { padding: 3rem 1.5rem 6rem; background: #fafafa }
+footer p { margin: auto; max-width: 47.75rem }
+
+@media (max-width: 800px) {
+  .paper-heading { padding-block: 4rem 3rem }
+  h1 { font-size: clamp(2rem, 5.5vw, 2.75rem) }
+  .track figcaption { font-size: 1rem }
+  .carousel { --visible: 2 }
+  .article p { text-align: left }
+  td, th { padding: .45rem .5rem }
+}
+@media (max-width: 600px) {
+  .paper-heading { padding: 3rem 1rem 2.5rem }
+  h1 { font-size: clamp(1.75rem, 7.5vw, 2.15rem); margin-bottom: 1.25rem }
+  .authors, .affiliation { font-size: 1.075rem }
+  .article, .citation { width: calc(100% - 2.5rem); padding-block: 2rem }
+  h2 { font-size: 1.65rem }
+  .showcase { padding: 1.125rem .95rem 1.35rem }
+  .carousel { --visible: 1 }
+  .track figcaption, .gallery-caption { font-size: 1.1rem }
+  .hint { font-size: .9rem }
+  .chart-pair { grid-template-columns: 1fr; max-width: 25rem }
+  table { font-size: .875rem }
+  pre { padding: 1rem }
+  footer { padding: 2rem 1.25rem 3rem }
+}
+
