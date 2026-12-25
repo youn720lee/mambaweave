@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MambaWeave | Not All Lines Are Equal · WACV 2027</title>
+  <meta name="description" content="MambaWeave adapts line segment detection to each image and each line query. A WACV 2027 paper by Younkwan Lee and Jueun Ko, Samsung Electronics.">
+  <meta name="author" content="Younkwan Lee, Jueun Ko">
+  <meta name="citation_title" content="Not All Lines Are Equal: Input-Adaptive Line Segment Detection">
+  <meta name="citation_author" content="Lee, Younkwan">
+  <meta name="citation_author" content="Ko, Jueun">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision">
+  <meta name="citation_firstpage" content="4553">
+  <meta name="citation_lastpage" content="4562">
+  <meta name="citation_pdf_url" content="https://youn720lee.github.io/mambaweave/assets/MambaWeave.pdf">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=29">
+  <script defer src="assets/annotations.js"></script>
+  <script defer src="assets/inference.js"></script>
+  <script defer src="page.js?v=29"></script>
+</head>
+<body>
+  <header class="paper-heading">
+    <h1>Not All Lines Are Equal:<br> Input-Adaptive Line Segment Detection</h1>
+    <p class="venue">WACV 2027</p>
+    <p class="authors"><a href="https://youn720lee.github.io/">Younkwan Lee</a>, <a href="mailto:jueun.ko@samsung.com">Jueun Ko</a></p>
+    <p class="affiliation">Global Technology Research, Samsung Electronics</p>
+    <nav aria-label="Publication resources">
+      <a href="assets/MambaWeave.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6m-6 4h6"/></svg>
+        Paper
+      </a>
+      <a href="assets/MambaWeave-poster.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20M4 4v13h16V4M12 17v5m-4-1 4-3 4 3M8 13V9m4 4v-2m4 2V7"/></svg>
+        Poster
+      </a>
+      <a href="#comparisons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H2v14h7m6-14h7v14h-7M5 15l4-5m6 1 4-3"/></svg>
+        Comparisons
+      </a>
+      <a href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6H4v7h5c0 3-1 4-4 5M20 6h-6v7h5c0 3-1 4-4 5"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="showcase" aria-label="Annotated Wireframe and YorkUrban scenes">
+      <div class="carousel" aria-roledescription="carousel" role="group" aria-label="Image examples">
+        <div class="track">
+          <figure class="scene">
+            <figcaption>Wireframe · Living room</figcaption>
+            <div class="photo"><img src="assets/00076246.png" alt="A living room with floor-to-ceiling windows overlooking the city." width="500" height="375"></div>
+          </figure>
+          <figure class="scene">
+            <figcaption>YorkUrban · Storefronts</figcaption>
+            <div class="photo"><img src="assets/P1020171.jpg" alt="The upper floors and awnings of a row of shops." width="640" height="480"></div>
+          </figure>
+          <figure class="scene">
+            <figcaption>YorkUrban · Corridor</figcaption>
+            <div class="photo"><img src="assets/P1020816.jpg" alt="A bright indoor corridor with glass partitions." width="640" height="480"></div>
+          </figure>
+          <figure class="scene">
+            <figcaption>Wireframe · Interior</figcaption>
+            <div class="photo"><img src="assets/00078142.png" alt="A television cabinet between a doorway and a window." width="500" height="375" loading="lazy"></div>
+          </figure>
+          <figure class="scene">
+            <figcaption>YorkUrban · Entrance</figcaption>
+            <div class="photo"><img src="assets/P1020819.jpg" alt="A building entrance under a projecting roof." width="640" height="480" loading="lazy"></div>
+          </figure>
+          <figure class="scene">
+            <figcaption>YorkUrban · Campus</figcaption>
+            <div class="photo"><img src="assets/P1020177.jpg" alt="Concrete campus buildings partly obscured by trees." width="640" height="480" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+      <p class="gallery-caption"><strong>Ground-truth line segments on Wireframe and YorkUrban.</strong></p>
+      <p class="hint" hidden>Select a length group to isolate its lines. Select it again to show both. Lengths are measured at 640 × 640 pixels.</p>
+    </section>
+
+    <section class="article">
+      <h2>Abstract</h2>
+      <p>Long straight edges often disappear behind objects, and noise can introduce edges where none exist. Most transformer detectors process every candidate line the same way, regardless of its geometry or the quality of the image. We introduce <strong>MambaWeave</strong>, a detector that adapts both how it processes image features and how it decodes individual lines.</p>
+      <p>Our Adaptive Frequency-Aware Transformer (AFAT) separates features into four frequency bands and refines each one to preserve directional structure. In the decoder, a Mixture of Mamba-enhanced Experts (MoME) selects either self-attention or bidirectional Mamba for each line query. On Wireframe, MambaWeave improves structural average precision (sAP<sup>10</sup>) on long segments from 55.1 to 67.6. Across five image corruptions, the average loss in accuracy falls from 17.2 to 6.2 points.</p>
+    </section>
+
+    <section class="article">
+      <h2 id="line-length">Why Line Length Matters</h2>
+      <div class="chart-pair">
+        <img src="assets/length.svg" width="390" height="274" loading="lazy" alt="Wireframe sAP10 for short, medium and long segments. LINEA scores 74.8, 68.3 and 55.1. MambaWeave scores 75.4, 72.0 and 67.6.">
+        <img src="assets/routing.svg" width="390" height="274" loading="lazy" alt="Mamba selection rates for short, medium and long segments are 26%, 48% and 73% on Wireframe and 29%, 44% and 69% on YorkUrban.">
+      </div>
+      <p><strong>Occlusion can break a long edge into short fragments.</strong> A detector has to connect those fragments across the image. On Wireframe, LINEA scores 74.8 sAP<sup>10</sup> on short segments and 55.1 on long ones.</p>
+      <p><strong>MoME learns when to use Mamba.</strong> Without explicit length labels, MoME routes 26% of short-line queries and 73% of long-line queries to Mamba on Wireframe. On YorkUrban, the share rises from 29% to 69%. We measure length at 640 × 640 pixels and group segments into short (&lt;80 px), medium (80–160 px) and long (&gt;160 px).</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Long-segment results">
+        <table>
+          <caption>Structural average precision for segments longer than 160 pixels</caption>
+          <thead><tr><th scope="col">Long lines · sAP<sup>10</sup></th><th scope="col">Wireframe</th><th scope="col">YorkUrban</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LINEA</th><td>55.1</td><td>28.4</td></tr>
+            <tr><th scope="row">LINEA + MoME</th><td>64.6</td><td>31.6</td></tr>
+            <tr class="full"><th scope="row">MambaWeave</th><td>67.6</td><td>33.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Long lines gain the most.</strong> MoME alone improves long-line sAP<sup>10</sup> by 9.5 points on Wireframe and 3.2 on YorkUrban. With AFAT, the gains reach 12.5 and 5.2 points, respectively.</p>
+    </section>
+
+    <section class="article">
+      <h2 id="method">MambaWeave Architecture</h2>
+      <p class="intro">AFAT learns which frequency bands to emphasize in each image. MoME then chooses how to process each candidate line based on its features and geometry.</p>
+      <a class="architecture" href="assets/MambaWeave-architecture.pdf" aria-label="Open the full-resolution MambaWeave architecture diagram as a PDF">
+        <img width="2100" height="1704" loading="lazy" src="assets/architecture.png" alt="MambaWeave-L architecture with frequency refinement and two decoder experts. The predictions, four wavelet bands and layer 6 attention locations come from MambaWeave-L fine-tuned for 256 steps on Wireframe.">
+      </a>
+      <p><strong class="afat">Adaptive Frequency-Aware Transformer (AFAT).</strong> At strides 8, 16 and 32, AFAT splits the backbone features into four wavelet bands. Directional filters sharpen edges, a continuity gate connects the two directional responses and a learned mask suppresses fine-scale noise. A final gate blends the reconstructed features with the original features.</p>
+      <p><strong class="mome">Mixture of Mamba-enhanced Experts (MoME).</strong> Each decoder layer uses a query’s embedding and estimated endpoints to select one expert. The local expert applies self-attention. The global expert runs bidirectional Mamba over queries ranked by encoder confidence. Both share the same deformable line attention weights.</p>
+      <h3>Training and Inference</h3>
+      <p><strong>Training.</strong> We match predicted segments to annotated lines on 5,000 Wireframe training images. Focal loss supervises classification and L<sub>1</sub> loss penalizes endpoint errors. Auxiliary losses encourage wavelet filter orthogonality, feature reconstruction and balanced expert use.</p>
+      <p><strong>Inference.</strong> For a 640 × 640 image, MambaWeave-L ranks 8,400 locations across three feature maps and selects the top 1,100 line queries. Six decoder layers refine the endpoints and update each line’s confidence score.</p>
+    </section>
+
+    <section class="showcase bands" aria-label="AFAT wavelet responses">
+      <div class="carousel" aria-roledescription="carousel" role="group" aria-label="Learned wavelet sub-bands">
+        <div class="track">
+          <figure><figcaption>LL · Low–low</figcaption><img src="assets/LL.png" width="1000" height="750" loading="lazy" alt="The LL band captures the arrangement of the windows and walls."></figure>
+          <figure><figcaption>LH · Low–high</figcaption><img src="assets/LH.png" width="1000" height="750" loading="lazy" alt="Directional edges at the window frames."></figure>
+          <figure><figcaption>HL · High–low</figcaption><img src="assets/HL.png" width="1000" height="750" loading="lazy" alt="The HL band responds to the horizontal edges of the ceiling."></figure>
+          <figure><figcaption>HH · High–high</figcaption><img src="assets/HH.png" width="1000" height="750" loading="lazy" alt="The HH band responds to fine detail across the room."></figure>
+        </div>
+      </div>
+      <p class="gallery-caption"><strong>AFAT splits the backbone features into four wavelet bands.</strong></p>
+      <p class="hint">L and H denote low-pass and high-pass filtering along each image axis. For the living room above, AFAT transforms the 80 × 80 feature map into four 40 × 40 maps. Brightness shows the root mean square across 512 channels, scaled separately for each band.</p>
+    </section>
+
+    <section class="article" id="attention">
+      <h2>Where Does a Line Query Look?</h2>
+      <p>In decoder layer 6, head 2 follows the edge where the ceiling meets the windows. It assigns <strong>66.70% of its attention to the finest feature map</strong> and divides the remaining weight between two coarser maps.</p>
+      <figure class="trace" hidden>
+        <div class="trace-view">
+          <svg viewBox="0 0 500 375" role="img" aria-label="A diagonal line runs along the top of the living room windows. The box marks the enlarged region.">
+            <image href="assets/00076246.png" width="500" height="375"/>
+            <g class="locations"></g>
+            <rect x="1.5" y="22" width="230" height="92" stroke="white" fill="none" stroke-width="1.8" stroke-dasharray="5 3"/>
+          </svg>
+          <div class="trace-detail">
+            <svg viewBox="1.5 22 230 92" role="img" aria-label="Close-up of the reference line and the feature locations read by this attention head.">
+              <image href="assets/00076246.png" width="500" height="375"/>
+              <g class="locations"></g>
+            </svg>
+            <div class="scales" role="group" aria-label="Highlight attention locations by feature map">
+              <button type="button" data-scale="80" aria-pressed="false"><span>80 × 80</span><span class="bar"></span><strong>66.70%</strong></button>
+              <button type="button" data-scale="40" aria-pressed="false"><span>40 × 40</span><span class="bar"></span><strong>21.25%</strong></button>
+              <button type="button" data-scale="20" aria-pressed="false"><span>20 × 20</span><span class="bar"></span><strong>12.05%</strong></button>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="key reference">Reference line</span> <span class="key location">Feature locations</span></figcaption>
+        <p class="trace-readout" role="status">Select a scale to see which locations contribute to this query.</p>
+      </figure>
+      <p class="run-note">We recorded the wavelet responses, predictions and attention weights above with MambaWeave-L after 256 fine-tuning steps on Wireframe. These weights describe one query in one head.</p>
+    </section>
+
+    <section class="showcase comparisons" id="comparisons" aria-labelledby="comp-title">
+      <h2 id="comp-title">Qualitative Comparisons</h2>
+      <figure class="paper-comparison">
+        <figcaption>
+          <a href="assets/MambaWeave.pdf#page=8">Figure 4</a> shows Gaussian noise, motion blur and JPEG compression from top to bottom.
+          Red lines show LINEA detections. Green and blue lines show the same Wireframe annotations on the clean and corrupted images.
+        </figcaption>
+        <a class="figure-zoom" href="assets/figure4.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full resolution">
+          <img src="assets/figure4.png" width="2200" height="1565" loading="lazy"
+               alt="Figure 4 from the paper. Each row shows a clean image with annotations, the corrupted input, LINEA detections in red and the annotated target lines in blue.">
+        </a>
+      </figure>
+      <details class="live-comparison" hidden>
+        <summary>Compare LINEA-L and MambaWeave-L predictions</summary>
+        <p class="comp-lead">Select a corruption to compare both detectors on the same Wireframe image.</p>
+        <div class="switches" role="group" aria-label="Choose an image corruption">
+          <button type="button" aria-pressed="true" data-input="noise">Gaussian noise</button>
+          <button type="button" aria-pressed="false" data-input="motion">Motion blur</button>
+          <button type="button" aria-pressed="false" data-input="jpeg">JPEG compression</button>
+        </div>
+        <div class="compare-grid" data-mode="mamba">
+          <div class="mode-switch" role="group" aria-label="Select the input or a detector">
+            <button type="button" aria-pressed="false" data-mode="input">Input</button>
+            <button type="button" aria-pressed="false" data-mode="linea"><span class="key linea">LINEA-L</span></button>
+            <button type="button" aria-pressed="true" data-mode="mamba"><span class="key mamba">MambaWeave-L</span></button>
+          </div>
+          <figure data-panel="input">
+            <figcaption>Input</figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt="A noisy image of a white ottoman in front of a sofa."></div>
+          </figure>
+          <figure data-panel="linea">
+            <figcaption><span class="key linea">LINEA-L</span></figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
+          </figure>
+          <figure data-panel="mamba">
+            <figcaption><span class="key mamba">MambaWeave-L</span></figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
+          </figure>
+        </div>
+        <p class="observation" role="status"></p>
+        <p class="hint">We display predictions with confidence above 0.40. We initialized MambaWeave-L from LINEA-L and fine-tuned AFAT and MoME for 256 steps on other Wireframe images. The tables report the paper’s benchmark results.</p>
+      </details>
+    </section>
+
+    <section class="article experiments" id="benchmarks">
+      <h2>Detection Accuracy and Speed</h2>
+      <p>On clean images, MambaWeave-L improves over LINEA-L by <strong>5.9 sAP<sup>10</sup> points on Wireframe</strong> and <strong>0.9 on YorkUrban</strong>. The test sets contain 462 and 102 images, respectively.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Benchmark comparison">
+        <table>
+          <caption>Structural average precision on clean images and inference speed</caption>
+          <thead><tr><th scope="col">Detector</th><th scope="col">Wireframe<br>sAP<sup>10</sup></th><th scope="col">YorkUrban<br>sAP<sup>10</sup></th><th scope="col">GFLOPs</th><th scope="col">FPS</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LINEA-L</th><td>67.9</td><td>34.9</td><td>83.8</td><td>171.1</td></tr>
+            <tr><th scope="row">Co-PLNet</th><td>72.3</td><td>35.6</td><td>—</td><td>76.8</td></tr>
+            <tr class="ours"><th scope="row">MambaWeave-N</th><td>69.5</td><td>31.8</td><td>29.4</td><td><strong>180.3</strong></td></tr>
+            <tr><th scope="row">MambaWeave-S</th><td>71.0</td><td>33.0</td><td>53.8</td><td>115.2</td></tr>
+            <tr><th scope="row">MambaWeave-M</th><td>72.8</td><td>35.2</td><td>56.0</td><td>75.4</td></tr>
+            <tr><th scope="row">MambaWeave-L</th><td><strong>73.8</strong></td><td><strong>35.8</strong></td><td>163.5</td><td>45.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Speed and accuracy.</strong> MambaWeave-N runs at 180.3 frames per second. MambaWeave-L delivers the highest accuracy on both test sets at 45.1 frames per second. We measured all four variants at 640 × 640 in FP16 on an RTX 3090. Baseline speeds come from prior work. Co-PLNet uses 512 × 512 inputs.</p>
+    </section>
+
+    <section class="article">
+      <h2>Robustness to Image Corruption</h2>
+      <div class="chart-pair">
+        <img src="assets/wireframe-c.svg" width="390" height="274" loading="lazy" alt="On Wireframe-C, the average decline from clean sAP10 is 17.2 points for LINEA-L and 6.2 for MambaWeave-L.">
+        <img src="assets/yorkurban-c.svg" width="390" height="274" loading="lazy" alt="On YorkUrban-C, the average decline is 16.1 points for LINEA-L and 5.7 for MambaWeave-L.">
+      </div>
+      <p><strong>Smaller drops across all five corruptions.</strong> Each bar shows how many sAP<sup>10</sup> points a detector loses relative to its own clean score at severity 3. MambaWeave-L reduces the mean drop from 17.2 to 6.2 points on Wireframe-C and from 16.1 to 5.7 on YorkUrban-C.</p>
+      <details class="per-corruption">
+        <summary>See scores for each corruption</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Absolute scores by corruption">
+          <table>
+            <caption>Severity 3 sAP<sup>10</sup> scores on two corrupted test sets</caption>
+            <thead>
+              <tr><th scope="col" rowspan="2">Corruption</th><th scope="colgroup" colspan="2">Wireframe-C</th><th scope="colgroup" colspan="2">YorkUrban-C</th></tr>
+              <tr><th scope="col">LINEA-L</th><th scope="col">MambaWeave-L</th><th scope="col">LINEA-L</th><th scope="col">MambaWeave-L</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Gaussian noise</th><td>52.3</td><td>68.5</td><td>20.1</td><td>30.9</td></tr>
+              <tr><th scope="row">Motion blur</th><td>48.5</td><td>66.2</td><td>16.7</td><td>28.7</td></tr>
+              <tr><th scope="row">JPEG compression</th><td>55.8</td><td>70.3</td><td>23.6</td><td>32.6</td></tr>
+              <tr><th scope="row">Defocus blur</th><td>50.2</td><td>67.8</td><td>18.4</td><td>30.2</td></tr>
+              <tr><th scope="row">Snow</th><td>46.9</td><td>65.4</td><td>15.1</td><td>27.9</td></tr>
+              <tr class="full"><th scope="row">Mean sAP<sup>10</sup></th><td>50.7</td><td>67.6</td><td>18.8</td><td>30.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Across the five corruptions, MambaWeave-L improves mean sAP<sup>10</sup> over LINEA-L by 16.9 points on Wireframe-C and 11.3 on YorkUrban-C.</p>
+      </details>
+      <h3>What Does Each Module Contribute?</h3>
+      <p>MoME alone adds 4.6 points on clean Wireframe images. AFAT alone adds 13.9 points on Wireframe-C and 9.3 on YorkUrban-C. Combining the two gives the highest score in all four settings.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Component ablation">
+        <table>
+          <caption>Module ablation on the clean and corrupted test sets, measured in sAP<sup>10</sup></caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Wireframe</th><th scope="col">Wireframe-C</th><th scope="col">YorkUrban</th><th scope="col">YorkUrban-C</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LINEA-L</th><td>67.9</td><td>50.7</td><td>34.9</td><td>18.8</td></tr>
+            <tr><th scope="row">With MoME only</th><td>72.5</td><td>54.9</td><td>35.5</td><td>18.8</td></tr>
+            <tr><th scope="row">With AFAT only</th><td>69.5</td><td>64.6</td><td>35.2</td><td>28.1</td></tr>
+            <tr class="full"><th scope="row">MambaWeave-L</th><td>73.8</td><td>67.6</td><td>35.8</td><td>30.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="article conclusion">
+      <h2>Conclusion</h2>
+      <p>Long segments and noisy images pose different challenges. MoME learns to route more long-line queries to bidirectional Mamba. AFAT filters each image’s features before decoding, helping preserve edges under corruption. Together they yield the largest gains on long lines and reduce the average drop in accuracy by more than half on both benchmarks.</p>
+    </section>
+
+    <section class="citation" id="bibtex">
+      <h2>BibTeX</h2>
+      <pre><code>@inproceedings{lee2027not,
+  title={Not All Lines Are Equal: Input-Adaptive Line Segment Detection},
+  author={Lee, Younkwan and Ko, Jueun},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
+  pages={4553--4562},
+  year={2027}
+}</code></pre>
+    </section>
+  </main>
+  <footer>
+    <p><a href="https://github.com/nerfies/nerfies.github.io">Nerfies project template</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+  </footer>
+</body>
+</html>
