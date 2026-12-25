@@ -155,13 +155,16 @@ footer p { margin: auto; max-width: 47.75rem }
   .article p { text-align: left }
   td, th { padding: .45rem .5rem }
 }
+@media (max-width: 700px) {
+  .paper-heading nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-inline: auto; max-width: 21rem }
+  .paper-heading nav a { grid-column: span 2; justify-content: center; padding-inline: .25rem; font-size: .925rem }
+  .paper-heading nav a:nth-last-child(-n+2) { grid-column: span 3 }
+}
 @media (max-width: 600px) {
   .paper-heading { padding: 3rem 1rem 2.5rem }
   h1 { font-size: clamp(1.75rem, 7.5vw, 2.15rem); margin-bottom: 1.25rem }
   .authors, .affiliation { font-size: 1.075rem }
   .venue { font-size: 1.2rem; margin-bottom: .8rem }
-  .paper-heading nav { display: grid; grid-template-columns: auto auto; margin-inline: auto; max-width: 21rem }
-  .paper-heading nav a { justify-content: center; padding-inline: .6rem; font-size: .925rem }
   .article, .citation { width: calc(100% - 2.5rem); padding-block: 2rem }
   h2 { font-size: 1.65rem }
   .showcase { padding: 1.125rem .95rem 1.35rem }
