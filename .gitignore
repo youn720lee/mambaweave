@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.venv/
+.env
+/build/
+/dist/
+.vscode/
+.idea/
+.DS_Store
+*Zone.Identifier
+
+# Local datasets, pretrained weights and experiment outputs
+/data/
+/weight/
+/ckpt/
+/output/
+/runs/
+*.pth
+*.pt
+*.onnx
+*.safetensors
+*.zip
+*.tar*

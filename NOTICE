@@ -1,0 +1,16 @@
+MambaWeave: Not All Lines Are Equal: Input-Adaptive Line Segment Detection
+Younkwan Lee and Jueun Ko, WACV 2027
+
+This distribution builds on LINEA by Sebastian Janampa and Marios Pattichis.
+https://github.com/SebastianJanampa/LINEA/tree/475c5ceea64114a48495c15888094e12f1a2d267
+The upstream Apache License, Version 2.0 is included in LICENSE.
+
+Modifications include AFAT feature processing, MoME query routing, a shared
+deformable line attention module, auxiliary losses, line-length and corruption
+metrics, updated data and training pipelines, and a packaged inference API.
+Adapted files retain the applicable upstream notices. LINEA incorporates
+components derived from DETR, Conditional DETR, DINO, RT-DETR and D-FINE.
+
+The Wireframe preview and line coordinates in docs reproduce a comparison from
+https://youn720lee.github.io/mambaweave/. Dataset terms remain with their
+respective owners. No dataset archives or pretrained weights are distributed.
