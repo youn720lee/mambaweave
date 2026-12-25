@@ -41,8 +41,14 @@ sup { font-size: .7em; line-height: 0 }
 }
 h1 { max-width: 60rem; margin: 0 auto 1.5rem; font-size: 3rem; letter-spacing: -.025em }
 .authors, .affiliation { margin: 0; font-size: 1.25rem }
+.affiliation { text-wrap: balance }
 .authors a { color: #209cee; white-space: nowrap }
-.affiliation span { padding: 0 .24em }
+.venue {
+  display: flex; justify-content: center; align-items: center; gap: .85rem;
+  margin: 0 auto 1rem; color: #2366a4; font-weight: 600;
+  font-size: 1.42rem; letter-spacing: .055em; line-height: 1.25;
+}
+.venue::before, .venue::after { content: ""; width: 2.7rem; height: 1px; background: #afc8df }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1.0625rem }
 nav a {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -139,11 +145,12 @@ tr.full, .experiments tbody tr:last-child { background: #fbe9e7 }
 tr.full th, .experiments tbody tr:last-child th { color: #ae322a; font-weight: 700 }
 tr.full td { font-weight: 700 }
 .citation { max-width: 60rem; width: calc(100% - 3rem) }
-.citation-heading { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem }
+.citation-heading { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: space-between; align-items: baseline; margin-bottom: 1rem }
 .citation h2 { margin: 0; text-align: left; font-size: 1.75rem }
-#copy { color: #2769aa; font-size: .925rem }
+.citation-actions { display: flex; gap: .4rem 1.15rem; align-items: baseline; flex-wrap: wrap; font-size: .925rem }
+.citation-actions a, #copy { color: #2769aa }
 #copy:hover { text-decoration: underline }
-pre { padding: 1.25rem 1.5rem; background: #f5f5f5; overflow-x: auto; font-size: .875rem }
+pre { padding: 1.25rem 1.5rem; background: #f5f5f5; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem }
 code { font-family: ui-monospace, Consolas, monospace }
 footer { padding: 3rem 1.5rem 6rem; background: #fafafa }
 footer p { margin: auto; max-width: 47.75rem }
@@ -160,6 +167,10 @@ footer p { margin: auto; max-width: 47.75rem }
   .paper-heading { padding: 3rem 1rem 2.5rem }
   h1 { font-size: clamp(1.75rem, 7.5vw, 2.15rem); margin-bottom: 1.25rem }
   .authors, .affiliation { font-size: 1.075rem }
+  .venue { font-size: 1.2rem; margin-bottom: .8rem }
+  .paper-heading nav { display: grid; grid-template-columns: auto auto; margin-inline: auto; max-width: 21rem }
+  .paper-heading nav a { justify-content: center; padding-inline: .6rem; font-size: .925rem }
+  .citation-actions { font-size: .85rem; gap: .45rem .85rem }
   .article, .citation { width: calc(100% - 2.5rem); padding-block: 2rem }
   h2 { font-size: 1.65rem }
   .showcase { padding: 1.125rem .95rem 1.35rem }
@@ -219,6 +230,14 @@ footer p { margin: auto; max-width: 47.75rem }
 /* The three columns share one input. On small screens, switch the overlay in place. */
 .comparisons { padding-block: 2.8rem; --linea: #ff4e38; --mamba: #217bff }
 .comparisons h2 { margin-bottom: .8rem }
+.paper-comparison { max-width: 1100px; margin: auto }
+.paper-comparison figcaption { max-width: 50rem; margin: 0 auto 1.35rem; text-wrap: pretty }
+.figure-zoom { display: block; padding: .6rem; background: white; cursor: zoom-in; border-radius: .4rem }
+.live-comparison { max-width: 1120px; margin: 1.4rem auto 0 }
+.live-comparison summary { width: fit-content; margin: auto; color: #24679c; font-weight: 600; cursor: pointer }
+.live-comparison summary:hover { text-decoration: underline }
+.live-comparison[open] summary { margin-bottom: .75rem }
+.live-comparison .comp-lead { margin-top: 0 }
 .comp-lead { max-width: 49rem; margin: auto; text-wrap: balance }
 .switches, .mode-switch { display: flex; justify-content: center; align-items: stretch; gap: .45rem }
 .switches { margin: 1.3rem auto; flex-wrap: wrap }
@@ -248,6 +267,9 @@ footer p { margin: auto; max-width: 47.75rem }
   .scales button { min-height: 2.75rem }
   .trace .trace-readout { min-height: 3em }
   .comparisons { padding-block: 2rem }
+  .paper-comparison figcaption { text-align: left; font-size: .94rem }
+  .figure-zoom { padding: .15rem }
+  .live-comparison summary { font-size: .95rem; text-wrap: balance }
   .compare-grid { max-width: 28rem; grid-template-columns: 1fr; gap: .75rem }
   .compare-grid figcaption, .compare-grid [data-panel] { display: none }
   .mode-switch { display: flex; gap: .3rem }

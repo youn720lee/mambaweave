@@ -10,20 +10,24 @@
   <meta name="citation_author" content="Lee, Younkwan">
   <meta name="citation_author" content="Ko, Jueun">
   <meta name="citation_publication_date" content="2027">
-  <meta name="citation_conference_title" content="IEEE/CVF Winter Conference on Applications of Computer Vision">
-  <meta name="citation_pdf_url" content="assets/MambaWeave.pdf">
+  <meta name="citation_conference_title" content="Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision">
+  <meta name="citation_firstpage" content="4553">
+  <meta name="citation_lastpage" content="4562">
+  <meta name="citation_pdf_url" content="https://youn720lee.github.io/mambaweave/assets/MambaWeave.pdf">
+  <link rel="alternate" type="application/x-bibtex" href="assets/MambaWeave.bib" title="BibTeX">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/google-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
   <script defer src="assets/annotations.js"></script>
   <script defer src="assets/inference.js"></script>
-  <script defer src="page.js?v=26"></script>
+  <script defer src="page.js?v=27"></script>
 </head>
 <body>
   <header class="paper-heading">
     <h1>Not All Lines Are Equal:<br> Input-Adaptive Line Segment Detection</h1>
+    <p class="venue">WACV 2027</p>
     <p class="authors"><a href="mailto:youn720.lee@samsung.com">Younkwan Lee</a>, <a href="mailto:jueun.ko@samsung.com">Jueun Ko</a></p>
-    <p class="affiliation">Global Technology Research, Samsung Electronics <span aria-hidden="true">·</span> WACV 2027</p>
+    <p class="affiliation">Global Technology Research, Samsung Electronics</p>
     <nav aria-label="Publication resources">
       <a href="assets/MambaWeave.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H5V2zM14 2v6h5M9 12h6m-6 4h6"/></svg>
@@ -33,9 +37,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20M4 4v13h16V4M12 17v5m-4-1 4-3 4 3M8 13V9m4 4v-2m4 2V7"/></svg>
         Poster
       </a>
-      <a href="#comparisons" hidden>
+      <a href="#comparisons">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M9 5H2v14h7m6-14h7v14h-7M5 15l4-5m6 1 4-3"/></svg>
-        Compare predictions
+        Comparisons
+      </a>
+      <a href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6H4v7h5c0 3-1 4-4 5M20 6h-6v7h5c0 3-1 4-4 5"/></svg>
+        BibTeX
       </a>
     </nav>
   </header>
@@ -155,35 +163,48 @@
       <p class="run-note">We recorded the wavelet responses, predictions and attention weights above with MambaWeave-L after 256 fine-tuning steps on Wireframe. These weights describe one query in one head.</p>
     </section>
 
-    <section class="showcase comparisons" id="comparisons" aria-labelledby="comp-title" hidden>
+    <section class="showcase comparisons" id="comparisons" aria-labelledby="comp-title">
       <h2 id="comp-title">Qualitative Comparisons</h2>
-      <p class="comp-lead">Select a corruption to compare both detectors on the same Wireframe image.</p>
-      <div class="switches" role="group" aria-label="Choose an image corruption">
-        <button type="button" aria-pressed="true" data-input="noise">Gaussian noise</button>
-        <button type="button" aria-pressed="false" data-input="motion">Motion blur</button>
-        <button type="button" aria-pressed="false" data-input="jpeg">JPEG compression</button>
-      </div>
-      <div class="compare-grid" data-mode="mamba">
-        <div class="mode-switch" role="group" aria-label="Select the input or a detector">
-          <button type="button" aria-pressed="false" data-mode="input">Input</button>
-          <button type="button" aria-pressed="false" data-mode="linea"><span class="key linea">LINEA-L</span></button>
-          <button type="button" aria-pressed="true" data-mode="mamba"><span class="key mamba">MambaWeave-L</span></button>
+      <figure class="paper-comparison">
+        <figcaption>
+          <a href="assets/MambaWeave.pdf#page=8">Figure 4</a> shows Gaussian noise, motion blur and JPEG compression from top to bottom.
+          Red lines show LINEA detections. Green and blue lines show the same Wireframe annotations on the clean and corrupted images.
+        </figcaption>
+        <a class="figure-zoom" href="assets/figure4.png" target="_blank" rel="noopener" aria-label="Open Figure 4 at full resolution">
+          <img src="assets/figure4.png" width="2200" height="1565" loading="lazy"
+               alt="Figure 4 from the paper. Each row shows a clean image with annotations, the corrupted input, LINEA detections in red and the annotated target lines in blue.">
+        </a>
+      </figure>
+      <details class="live-comparison" hidden>
+        <summary>Compare LINEA-L and MambaWeave-L predictions</summary>
+        <p class="comp-lead">Select a corruption to compare both detectors on the same Wireframe image.</p>
+        <div class="switches" role="group" aria-label="Choose an image corruption">
+          <button type="button" aria-pressed="true" data-input="noise">Gaussian noise</button>
+          <button type="button" aria-pressed="false" data-input="motion">Motion blur</button>
+          <button type="button" aria-pressed="false" data-input="jpeg">JPEG compression</button>
         </div>
-        <figure data-panel="input">
-          <figcaption>Input</figcaption>
-          <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt="A noisy image of a white ottoman in front of a sofa."></div>
-        </figure>
-        <figure data-panel="linea">
-          <figcaption><span class="key linea">LINEA-L</span></figcaption>
-          <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
-        </figure>
-        <figure data-panel="mamba">
-          <figcaption><span class="key mamba">MambaWeave-L</span></figcaption>
-          <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
-        </figure>
-      </div>
-      <p class="observation" role="status"></p>
-      <p class="hint">We display predictions with confidence above 0.40. We initialized MambaWeave-L from LINEA-L and fine-tuned AFAT and MoME for 256 steps on other Wireframe images. The tables report the paper’s benchmark results.</p>
+        <div class="compare-grid" data-mode="mamba">
+          <div class="mode-switch" role="group" aria-label="Select the input or a detector">
+            <button type="button" aria-pressed="false" data-mode="input">Input</button>
+            <button type="button" aria-pressed="false" data-mode="linea"><span class="key linea">LINEA-L</span></button>
+            <button type="button" aria-pressed="true" data-mode="mamba"><span class="key mamba">MambaWeave-L</span></button>
+          </div>
+          <figure data-panel="input">
+            <figcaption>Input</figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt="A noisy image of a white ottoman in front of a sofa."></div>
+          </figure>
+          <figure data-panel="linea">
+            <figcaption><span class="key linea">LINEA-L</span></figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
+          </figure>
+          <figure data-panel="mamba">
+            <figcaption><span class="key mamba">MambaWeave-L</span></figcaption>
+            <div class="comparison-photo"><img src="assets/wireframe-noise.png" width="1122" height="1122" loading="lazy" alt=""></div>
+          </figure>
+        </div>
+        <p class="observation" role="status"></p>
+        <p class="hint">We display predictions with confidence above 0.40. We initialized MambaWeave-L from LINEA-L and fine-tuned AFAT and MoME for 256 steps on other Wireframe images. The tables report the paper’s benchmark results.</p>
+      </details>
     </section>
 
     <section class="article experiments" id="benchmarks">
@@ -256,13 +277,20 @@
     </section>
 
     <section class="citation" id="bibtex">
-      <div class="citation-heading"><h2>BibTeX</h2><button type="button" id="copy" hidden>Copy BibTeX</button></div>
+      <div class="citation-heading">
+        <h2>BibTeX</h2>
+        <div class="citation-actions">
+          <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=AzAVHUQAAAAJ&amp;citation_for_view=AzAVHUQAAAAJ:bFI3QPDXJZMC">Google Scholar</a>
+          <a href="assets/MambaWeave.bib" download>Download .bib</a>
+          <button type="button" id="copy" hidden>Copy BibTeX</button>
+        </div>
+      </div>
       <pre><code>@inproceedings{lee2027not,
-  title     = {Not All Lines Are Equal: Input-Adaptive Line Segment Detection},
-  author    = {Lee, Younkwan and Ko, Jueun},
-  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications
-               of Computer Vision (WACV)},
-  year      = {2027}
+  title={Not All Lines Are Equal: Input-Adaptive Line Segment Detection},
+  author={Lee, Younkwan and Ko, Jueun},
+  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},
+  pages={4553--4562},
+  year={2027}
 }</code></pre>
       <span class="sr-only" role="status" id="copy-status"></span>
     </section>

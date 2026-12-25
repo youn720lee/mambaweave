@@ -230,6 +230,6 @@ function showComparisons(root) {
 
 showAttention(document.querySelector('#attention'));
 document.querySelector('.trace').hidden = false;
-showComparisons(document.querySelector('#comparisons'));
-document.querySelector('#comparisons').hidden = false;
-document.querySelector('a[href="#comparisons"]').hidden = false;
+const comparisonDetails = document.querySelector('.live-comparison');
+comparisonDetails.hidden = false;
+comparisonDetails.addEventListener('toggle', () => showComparisons(comparisonDetails), { once: true });
