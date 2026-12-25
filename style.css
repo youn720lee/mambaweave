@@ -141,11 +141,7 @@ tr.full, .experiments tbody tr:last-child { background: #fbe9e7 }
 tr.full th, .experiments tbody tr:last-child th { color: #ae322a; font-weight: 700 }
 tr.full td { font-weight: 700 }
 .citation { max-width: 60rem; width: calc(100% - 3rem) }
-.citation-heading { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: space-between; align-items: baseline; margin-bottom: 1rem }
-.citation h2 { margin: 0; text-align: left; font-size: 1.75rem }
-.citation-actions { display: flex; gap: .4rem 1.15rem; align-items: baseline; flex-wrap: wrap; font-size: .925rem }
-.citation-actions a, #copy { color: #2769aa }
-#copy:hover { text-decoration: underline }
+.citation h2 { margin: 0 0 1rem; text-align: left; font-size: 1.75rem }
 pre { padding: 1.25rem 1.5rem; background: #f5f5f5; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem }
 code { font-family: ui-monospace, Consolas, monospace }
 footer { padding: 3rem 1.5rem 6rem; background: #fafafa }
@@ -166,7 +162,6 @@ footer p { margin: auto; max-width: 47.75rem }
   .venue { font-size: 1.2rem; margin-bottom: .8rem }
   .paper-heading nav { display: grid; grid-template-columns: auto auto; margin-inline: auto; max-width: 21rem }
   .paper-heading nav a { justify-content: center; padding-inline: .6rem; font-size: .925rem }
-  .citation-actions { font-size: .85rem; gap: .45rem .85rem }
   .article, .citation { width: calc(100% - 2.5rem); padding-block: 2rem }
   h2 { font-size: 1.65rem }
   .showcase { padding: 1.125rem .95rem 1.35rem }

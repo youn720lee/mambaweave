@@ -124,26 +124,6 @@ function carousel(root) {
 
 document.querySelectorAll('.scene').forEach(addAnnotations);
 document.querySelectorAll('.carousel').forEach(carousel);
-const copyButton = document.querySelector('#copy');
-const citation = document.querySelector('#bibtex code');
-let copyTimer;
-copyButton.hidden = false;
-copyButton.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(citation.textContent);
-    copyButton.textContent = 'Copied';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(citation);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    copyButton.textContent = 'Selected for copying';
-  }
-  document.querySelector('#copy-status').textContent = copyButton.textContent;
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 3000);
-});
 
 // Trace a single attention head at two magnifications using the same image coordinates.
 function svgNode(tag, attrs) {
