@@ -19,8 +19,8 @@ body {
   background: white;
 }
 h1, h2, p, figure, pre { margin: 0 }
-h1, h2, strong { color: #363636 }
-h1, h2 { font-weight: 600; line-height: 1.125; text-align: center; text-wrap: balance }
+h1, h2, .venue, strong { color: #363636 }
+h1, h2, .venue { font-weight: 600; line-height: 1.125; text-align: center; text-wrap: balance }
 h2 { margin-bottom: 1.5rem; font-size: 2rem }
 p + p { margin-top: 1rem }
 a { color: #3273dc; text-decoration: none }
@@ -39,16 +39,12 @@ sup { font-size: .7em; line-height: 0 }
   text-align: center;
   font-family: "Google Sans", Arial, sans-serif;
 }
-h1 { max-width: 60rem; margin: 0 auto 1.5rem; font-size: 3rem; letter-spacing: -.025em }
+h1, .venue { letter-spacing: -.025em }
+h1 { max-width: 60rem; margin: 0 auto 1.5rem; font-size: 3rem }
+.venue { margin: 0 auto 1rem; font-size: 1.42rem }
 .authors, .affiliation { margin: 0; font-size: 1.25rem }
 .affiliation { text-wrap: balance }
 .authors a { color: #209cee; white-space: nowrap }
-.venue {
-  display: flex; justify-content: center; align-items: center; gap: .85rem;
-  margin: 0 auto 1rem; color: #2366a4; font-weight: 600;
-  font-size: 1.42rem; letter-spacing: .055em; line-height: 1.25;
-}
-.venue::before, .venue::after { content: ""; width: 2.7rem; height: 1px; background: #afc8df }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1.0625rem }
 nav a {
   display: inline-flex; align-items: center; gap: .45rem;
